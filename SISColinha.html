@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SisColinha</title>
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <style>
+    body { font-family: Arial; margin: 20px; background: #f5f5f5; }
+    .container { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); max-width: 500px; margin:auto; }
+    input, button { width: 100%; padding: 10px; margin: 5px 0; border-radius: 8px; border: 1px solid #ccc; }
+    button { background: #007BFF; color: white; border: none; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    ul { list-style: none; padding: 0; }
+    li { background: #eee; padding: 10px; margin: 5px 0; border-radius: 6px; }
+    .actions { margin-top: 8px; }
+    .edit, .delete { margin-right: 10px; cursor: pointer; color: blue; }
+    .delete { color: red; }
+    #lista { display: none; }
+    hr { margin: 15px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2><center><b>SISColinha</h2></center></b>
+
+    <!-- Formulário de Cadastro -->
+    <h3>Adicionar Registro Manual</h3>
+    <input type="text" id="matricula" placeholder="Digite a matrícula">
+    <input type="text" id="nome" placeholder="Digite o nome">
+    <input type="email" id="email" placeholder="Digite o e-mail">
+    <input type="text" id="prefixo" placeholder="Digite o Prefixo">
+    <input type="text" id="sub" placeholder="Digite o SUB">
+    <input type="text" id="dependencia" placeholder="Digite a Dependência">
+    <button onclick="criar()">Adicionar</button>
+
+    <hr>
+
+    <!-- Importar arquivos -->
+    <h3>Importar Registros</h3>
+    <p>Arquivo .txt (cada registro em uma linha, campos separados por ;)</p>
+    <input type="file" id="arquivoTxt" accept=".txt">
+    <button onclick="importarArquivo()">Importar .txt</button>
+    <p>Arquivo Excel (.xlsx ou .xls)</p>
+    <input type="file" id="arquivoExcel" accept=".xlsx,.xls">
+    <button onclick="importarExcel()">Importar Excel</button>
+
+    <hr>
+
+    <!-- Exportar registros -->
+    <h3>Exportar Registros</h3>
+    <p>Exporte todos os registros cadastrados para Excel ou texto.</p>
+    <button onclick="exportarExcel()">Exportar registros (.xlsx)</button>
+    <button onclick="exportarTxt()">Exportar registros (.txt)</button>
+
+    <hr>
+
+    <!-- Consulta -->
+    <h3>Consultar Registro</h3>
+    <input type="text" id="buscar" placeholder="Digite matrícula, nome, e-mail, Prefixo ou SUB">
+    <button onclick="consultar()">Consultar</button>
+    <ul id="resultado"></ul>
+
+    <hr>
+
+    <!-- Lista completa -->
+    <h3>Lista de Registros</h3>
+    <button onclick="toggleLista()">Mostrar/Ocultar Lista Completa</button>
+    <ul id="lista"></ul>
+  </div>
+
+  <script>
+    let dados = JSON.parse(localStorage.getItem("dados")) || [];
+
+    function salvar() {
+      localStorage.setItem("dados", JSON.stringify(dados));
+      renderizar();
+    }
+
+    function criar() {
+      const registro = {
+        matricula: document.getElementById("matricula").value,
+        nome: document.getElementById("nome").value,
+        email: document.getElementById("email").value,
+        prefixo: document.getElementById("prefixo").value,
+        sub: document.getElementById("sub").value,
+        dependencia: document.getElementById("dependencia").value
+      };
+
+      if (registro.matricula && registro.nome && registro.email) {
+        dados.push(registro);
+        document.getElementById("matricula").value = "";
+        document.getElementById("nome").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("prefixo").value = "";
+        document.getElementById("sub").value = "";
+        document.getElementById("dependencia").value = "";
+        salvar();
+      } else {
+        alert("Preencha pelo menos Matrícula, Nome e E-mail!");
+      }
+    }
+
+    function editar(i) {
+      const registro = dados[i];
+      registro.matricula = prompt("Editar matrícula:", registro.matricula) || registro.matricula;
+      registro.nome = prompt("Editar nome:", registro.nome) || registro.nome;
+      registro.email = prompt("Editar e-mail:", registro.email) || registro.email;
+      registro.prefixo = prompt("Editar Prefixo:", registro.prefixo) || registro.prefixo;
+      registro.sub = prompt("Editar SUB:", registro.sub) || registro.sub;
+      registro.dependencia = prompt("Editar Dependência:", registro.dependencia) || registro.dependencia;
+      salvar();
+    }
+
+    function deletar(i) {
+      if (confirm("Excluir este registro?")) {
+        dados.splice(i, 1);
+        salvar();
+      }
+    }
+
+    function renderizar() {
+      const lista = document.getElementById("lista");
+      lista.innerHTML = "";
+      dados.forEach((item, i) => {
+        lista.innerHTML += gerarItem(item, i);
+      });
+    }
+
+    function consultar() {
+      const termo = document.getElementById("buscar").value.toLowerCase();
+      const resultado = document.getElementById("resultado");
+      resultado.innerHTML = "";
+
+      const registros = dados.filter(item =>
+        (item.matricula || "").toLowerCase().includes(termo) ||
+        (item.nome || "").toLowerCase().includes(termo) ||
+        (item.email || "").toLowerCase().includes(termo) ||
+        (item.prefixo || "").toLowerCase().includes(termo) ||
+        (item.sub || "").toLowerCase().includes(termo)
+      );
+
+      if (registros.length > 0) {
+        resultado.innerHTML = registros.map(r => gerarItem(r, dados.indexOf(r))).join("");
+      } else {
+        resultado.innerHTML = "<li>Nenhum registro encontrado.</li>";
+      }
+    }
+
+    function gerarItem(item, i) {
+      return `
+        <li>
+          <b>Matrícula:</b> ${item.matricula}<br>
+          <b>Nome:</b> ${item.nome}<br>
+          <b>E-mail:</b> ${item.email}<br>
+          <b>Prefixo:</b> ${item.prefixo}<br>
+          <b>SUB:</b> ${item.sub}<br>
+          <b>Dependência:</b> ${item.dependencia}
+          <div class="actions">
+            <span class="edit" onclick="editar(${i})">✏️ Editar</span>
+            <span class="delete" onclick="deletar(${i})">🗑️ Excluir</span>
+          </div>
+        </li>`;
+    }
+
+    function toggleLista() {
+      const lista = document.getElementById("lista");
+      lista.style.display = (lista.style.display === "none") ? "block" : "none";
+    }
+
+    // Importar .txt
+    function importarArquivo() {
+      const fileInput = document.getElementById("arquivoTxt");
+      const file = fileInput.files[0];
+      if (!file) { alert("Selecione um arquivo .txt!"); return; }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const linhas = e.target.result.split("\n");
+        linhas.forEach(linha => {
+          const campos = linha.trim().split(";");
+          if (campos.length >= 6) {
+            dados.push({
+              matricula: campos[0],
+              nome: campos[1],
+              email: campos[2],
+              prefixo: campos[3],
+              sub: campos[4],
+              dependencia: campos[5]
+            });
+          }
+        });
+        salvar();
+        alert("Importação do .txt concluída!");
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    // Exportar todos os registros para Excel
+    function exportarExcel() {
+      if (dados.length === 0) {
+        alert("Não há registros cadastrados para exportar!");
+        return;
+      }
+
+      if (typeof XLSX === "undefined") {
+        alert("A biblioteca de exportação Excel não foi carregada. Verifique sua conexão com a internet e tente novamente.");
+        return;
+      }
+
+      const registros = dados.map(item => ({
+        "Matrícula": item.matricula || "",
+        "Nome": item.nome || "",
+        "E-mail": item.email || "",
+        "Prefixo": item.prefixo || "",
+        "SUB": item.sub || "",
+        "Dependência": item.dependencia || ""
+      }));
+
+      const planilha = XLSX.utils.json_to_sheet(registros);
+      planilha["!cols"] = [
+        { wch: 16 },
+        { wch: 28 },
+        { wch: 32 },
+        { wch: 14 },
+        { wch: 14 },
+        { wch: 30 }
+      ];
+
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, planilha, "Registros");
+
+      const hoje = new Date();
+      const dataArquivo = [
+        hoje.getFullYear(),
+        String(hoje.getMonth() + 1).padStart(2, "0"),
+        String(hoje.getDate()).padStart(2, "0")
+      ].join("-");
+
+      XLSX.writeFile(workbook, `SisColinha_Registros_${dataArquivo}.xlsx`);
+    }
+
+    // Exportar todos os registros para TXT no mesmo formato aceito pela importação
+    function exportarTxt() {
+      if (dados.length === 0) {
+        alert("Não há registros cadastrados para exportar!");
+        return;
+      }
+
+      // Cada linha contém: matrícula;nome;email;prefixo;sub;dependência
+      // Os campos são limpos para não quebrar a estrutura de importação.
+      const linhas = dados.map(item => [
+        item.matricula,
+        item.nome,
+        item.email,
+        item.prefixo,
+        item.sub,
+        item.dependencia
+      ].map(valor => String(valor ?? "").replace(/[;\\r\\n]/g, " ")).join(";"));
+
+      const conteudo = "\\uFEFF" + linhas.join("\\r\\n");
+      const arquivo = new Blob([conteudo], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(arquivo);
+      const link = document.createElement("a");
+
+      const hoje = new Date();
+      const dataArquivo = [
+        hoje.getFullYear(),
+        String(hoje.getMonth() + 1).padStart(2, "0"),
+        String(hoje.getDate()).padStart(2, "0")
+      ].join("-");
+
+      link.href = url;
+      link.download = `SisColinha_Registros_${dataArquivo}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    // Importar Excel
+    function importarExcel() {
+      const fileInput = document.getElementById("arquivoExcel");
+      const file = fileInput.files[0];
+      if (!file) { alert("Selecione um arquivo Excel!"); return; }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: "array" });
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        const linhas = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+
+        linhas.forEach((linha, index) => {
+          if (index === 0) return; // pular cabeçalho
+          if (linha.length >= 6) {
+            dados.push({
+              matricula: linha[0],
+              nome: linha[1],
+              email: linha[2],
+              prefixo: linha[3],
+              sub: linha[4],
+              dependencia: linha[5]
+            });
+          }
+        });
+        salvar();
+        alert("Importação do Excel concluída!");
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // Inicializa a lista
+    renderizar();
+  </script>
+</body>
+</html>

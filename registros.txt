@@ -1,0 +1,97 @@
+﻿F6808059;MARCOS C LASO;marcoslaso@bb.com.br;4297;00;Alto Maracana
+F1832231;CARLOS;carlos.henrique@bb.com.br;2823;00;Hauer
+F9105998;NAGATA;sergionagata@bb.com.br;4444;00;Estilo Curitiba
+F7814050;ORLANDO BARROS;orlandogilson@bb.com.br;1519;00;Champagnat
+F1916405;CAROLINA;carolmattozo@bb.com.br;7416;00;High Estilo Champagnat
+F9458080;VANESSA;vanessamg@bb.com.br;1443;00;Cajuru
+F6365798;LUIS BUSNARDO;luisbusnardo@bb.com.br;1458;00;Uberaba
+F0424768;COZER;alencar.cozer@bb.com.br;1432;00;Avenida Brasilia
+F9174802;SIMONE;sicarmo@bb.com.br;1244;00;Visconde Guarapuava
+F4682658;JEFERSON;jefersondequadros@bb.com.br;1522;00;Batel
+F9306059;TERUMI;terumi@bb.com.br;2803;00;Rockfeller
+F4581609;JAIME;jaimedonizeti@bb.com.br;4314;00;Fazenda Rio Grande
+F1472328;AUGUSTO;augusto.makibara@bb.com.br;3184;00;JUVEVE
+F5953459;JOSIEL;josielsantoss@bb.com.br;8002;00;Estilo Juveve
+F9550457;NINA CHEMIN;virginia.chemin@bb.com.br;3390;00;Santa Felicidade
+F2837238;ELISANGELA;elilopes@bb.com.br;8004;00;Estilo Santa Felicidade
+F5379639;SOTE;sote.jc@bb.com.br;3511;00;MERCES
+F0175698;ADRIANO BAUMAYER;baumayer@bb.com.br;3511;00;MERCES
+F4433129;ISABEL;isabelottani@bb.com.br;2926;00;Alto da XV
+F0723117;ANA MARIA;anamaria.nogueira@bb.com.br;3262;00;Guarani
+F3306589;FLAVIO MORAES;fjmoraes@bb.com.br;3273;00;Cidade Industrial
+F0430771;BRUNER;bruner@bb.com.br;1863;00;Servidor
+F2756257;TORRES;torres@bb.com.br;3275;00;Bairro Alto
+F4353057;IGOR ROCHA;igortolentino@bb.com.br;0009;00;Praça Tiradentes
+F6609638;LUNAH;lunahgouveia@bb.com.br;4818;00;Estilo Tiradentes
+F6323715;LUCEMARY;lucemary@bb.com.br;1518;00;Centro Civico
+F9762138;WALTER ROBERTO;walterrp@bb.com.br;5820;00;Est Inv Parana
+F0723433;ANA PAULA;ana_schmitz@bb.com.br;1780;00;Colombo
+F6769445;MARCELO KUSAKARIBA;kusakariba@bb.com.br;1534;00;Seminario
+F0175716;ADRIANO KUSSABA;adrianokussaba@bb.com.br;1876;00;Marechal Deodoro
+F6768768;MARCELO;marcelogreselle@bb.com.br;1243;00;Bacacheri
+F6770387;MARCELO RIO BRANCO;marceloriobranco@bb.com.br;4500;00;Empresa Portao
+F6770062;MARCELO NOGUEIRA;marcelonogueira@bb.com.br;8005;00;Estilo Portao
+F1832231;CARLOS HENRIQUE FERREIRA DE PAULA;carlos.henrique@bb.com.br;2823;00;Hauer
+F0225676;AGMAR TEIXEIRA;agmar@bb.com.br;3020;00;Boqueirao
+F0742409;ANDRE RICARDO;andrersmenezes@bb.com.br;2456;00;Pinhais
+F2384108;DENISE;denise.braga@bb.com.br;7644;00;Empresa Pinhais
+F3335987;FRANCIMARA SECO SOARES;francimaraseco@bb.com.br;3848;00;Quatro Barras
+F6806262;MARCOS;marcosaferreira@bb.com.br;1433;00;Rua Mateus Leme
+F8174658;PAULO ROBERTO;paulorobertobf@bb.com.br;1433;00;Rua Mateus Leme
+F9845388;WILLY SCHMIDT;willyschmidt@bb.com.br;0982;00;São Jose dos Pinhais
+F2190911;CRISTIANO;cj.rowedder@bb.com.br;8861;00;PSV São Jose dos Pinhais
+F6633058;MAGNA;magnacrisba@bb.com.br;4638;00;Bairro São Pedro
+F3897055;HALLISON;s@bb.com.br;0756;00;Portao
+F2975872;ERLITO;er.novais@bb.com.br;1265;00;Almirante Tamandaré
+F9159032;SILVIA CRISTIANE;silviapuchta@bb.com.br;1794;00;Contenda
+F1022242;MARCOS;pb.antoniomarcos@bb.com.br;2537;00;Rio Branco do Sul
+F0928269;EDILTON;dilto@bb.com.br;2724;00;Tijucas do Sul
+F6240172;LETICIA BAIAK;leticia.baiak@bb.com.br;4755;00;Quitandinha
+F2327828;DAYENE RUIZ STACHERA;druizs@bb.com.br;0695;00;Campo Largo
+MONICA;F7251825;monica.engraf@bb.com.br;3792;00;Pinheirinho
+F9128436;SHEYLA THAYS;sheylathays@bb.com.br;3510;00;Hugo Lange
+F5688979;MAURI;mauri33@bb.com.br;3663;00;Xaxim
+F2125899;CLICEU;cliceuramos@bb.com.br;0630;00;LAPA
+F6035986;JULYANO;julyano@bb.com.br;4740;00;Cerro Azul
+F3154676;FABIANO COSTA;fabianocosta@bb.com.br;2100;00;Guaratuba
+F6808367;MARCOS CUSTODIO;marcos.custodio@bb.com.br;3850;00;Matinhos
+F2897483;EMERSON;emerson.ricardo@bb.com.br;4134;00;Pontal do Parana
+F8700346;RODNIR;rodnir@bb.com.br;0259;00;Paranaguá
+F9389289;BIRA XAVIER;biraxavier@bb.com.br;5881;00;Rua Faria Sobrinho
+F8785237;ROSELI CORDEIRO;roselicordeiro@bb.com.br;4719;00;Antonina
+F4068763;HELLEN RANGEL;hellenrangel@bb.com.br;2327;00;Morretes
+F5970517;JOICE;joicesoczek@bb.com.br;1467;00;Araucaria
+F8719775;ROGERIO MORAIS;rogerio.morais@bb.com.br;2266;00;Mandirituba
+F2191694;CHRISTINE FABIAN;christine.fabian@bb.com.br;1869;00;Comendador Araújo
+F8637319;Roberto Carlos;robertoalbu@bb.com.br;3263;00;PIRAQUARA
+F6331389;LUCIANO J. GENESI;luciano.genesi@bb.com.br;4719;00;ANTONINA
+C1325606;Selton;cmssp@cmssp.com.br;;;CMS
+C1347954;Ruan;cmssp@cmssp.com.br;;;CMS
+C1285760;Leonardo;cmssp@cmssp.com.br;;;CMS
+C1332730;Miqueli;cmssp@cmssp.com.br;;;CMS
+F2239919;DALTON NARDINO;nardino@bb.com.br;3849;00;PARQUE DA FONTE
+F3787788;GILSON CARLOS;gcol@bb.com.br;4120;00;CAMPO MAGRO
+F2837238;Elisangela;elilopes@bb.com.br;8002;00;ESTILO JUVEVE
+F6066100;Karina Muller;karinamuller@bb.com.br;3263;00;PIRAQUARA
+F3310498;Flavio Bertuola;bertuola@bb.com.br;9231;00;GEPES PARANA
+F1916405;Carolina Molinari;carolmattozo@bb.com.br;5712;00;SOP SANTA FELICIDADE
+C1310113;Karina;cmssp@cmssp.com.br;0000;00;CMS
+F2930309;Enio Elly;enioelly@bb.com.br;4720;00;Bocaiúva do Sul
+F9038359;SERGIO OLIVEIRA;sergio.oliveira@bb.com.br;0982;00;SAO JOSE DOS PINHAIS
+F2095646;Clayton;clayjeffandrade@bb.com.br;3849;00;PARQUE DA FONTE
+F6369927;Luis França;luis.sf@bb.com.br;4638;00;BAIRRO SAO PEDRO
+F2837224;Elisangela Noronha;elisapett@bb.com.br;1522;00;BATEL
+F4624836;JAQUELINE;merlugo@bb.com.br;8972;00;PRIVATE CURITIBA
+F7058013;Mauricio;mausineao@bb.com.br;1863;21;PALACIO ARAUCARIA
+F1923138;CASSIO BERUSKI;cassiob@bb.com.br;9138;00;ESCR. EXC. PARANA
+F0743284;Andrieli Mazur;andrielimazur@bb.com.br;2543;00;RIO NEGRO
+F8700346;Rodnir;rodnir@bb.com.br;0259;00;PARANAGUA
+F9128436;Sheyla Thays;sheylathays@bb.com.br;1869;00;Comendador Araújo
+F6797486;MARCO ANTONIO SANFELICE;sanfelice@bb.com.br;0000;00;GERENTE SUBSTITUTO
+F6819619;Mesquita;mesquita@bb.com.br;4444;00;ESTILO CURITIBA
+F7074119;MAURO;mcanjos@bb.com.br;1426;00;AHU
+F7148673;MIKAELA LANZ;mikaelalanz@bb.com.br;5044;00;PETROBRAS ARAUCARIA
+F6874688;MARIANA CAVALCANTI RATIER;mari.ratier@bb.com.br;1780;00;COLOMBO
+F1132759;VANDERLEI;avanderlei20@bb.com.br;0485;00;CASTRO
+F8028282;PATRICIA RITTER;patriciaritter@bb.com.br;2920;00;AGUA VERDE
+F8716815;ROGERIO GERINZ;rogeriogerinz@bb.com.br;2677;00;SERGES PR
